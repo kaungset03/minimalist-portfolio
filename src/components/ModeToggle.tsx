@@ -2,26 +2,48 @@ import { useEffect, useState } from "react"
 import { Button } from "./ui/button"
 import { Computer, Moon, Sun } from "lucide-react"
 
+type Theme = "dark" | "system" | "theme-light"
+
 const ModeToggle = () => {
-  const [theme, setTheme] = useState<"dark" | "system" | "theme-light">(() => {
-    if (typeof document === "undefined") return "system"
-    return document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "theme-light"
-  })
+  const [theme, setTheme] = useState<Theme>("system")
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+
+    const storedTheme = localStorage.getItem("theme") as Theme | null
+    if (
+      storedTheme === "dark" ||
+      storedTheme === "theme-light" ||
+      storedTheme === "system"
+    ) {
+      setTheme(storedTheme)
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark")
+    } else {
+      setTheme("theme-light")
+    }
+  }, [])
 
   useEffect(() => {
     const isDark =
       theme === "dark" ||
       (theme === "system" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches)
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+
+    document.documentElement.classList.toggle("dark", isDark)
+    localStorage.setItem("theme", theme)
   }, [theme])
 
   return (
-    <div className="flex items-center gap-2" role="group" aria-label="Theme selection">
+    <div
+      className="flex items-center gap-2"
+      role="group"
+      aria-label="Theme selection"
+    >
       <Button
-        variant={theme === "system" ? "default" : "outline"}
+        variant={mounted && theme === "system" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("system")}
         aria-label="Use system theme"
@@ -31,7 +53,7 @@ const ModeToggle = () => {
         <Computer aria-hidden="true" focusable="false" />
       </Button>
       <Button
-        variant={theme === "theme-light" ? "default" : "outline"}
+        variant={mounted && theme === "theme-light" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("theme-light")}
         aria-label="Use light theme"
@@ -41,7 +63,7 @@ const ModeToggle = () => {
         <Sun aria-hidden="true" focusable="false" />
       </Button>
       <Button
-        variant={theme === "dark" ? "default" : "outline"}
+        variant={mounted && theme === "dark" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("dark")}
         aria-label="Use dark theme"
@@ -53,4 +75,5 @@ const ModeToggle = () => {
     </div>
   )
 }
+
 export default ModeToggle
