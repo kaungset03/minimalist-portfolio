@@ -10,4 +10,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [react()],
+  server: {
+    port: 3000,
+  },
 })
