@@ -1,0 +1,25 @@
+---
+import { Button } from "@/components/ui/button"
+import { Moon } from "lucide-react"
+---
+
+<header
+  class="fixed top-0 z-50 flex h-16 w-full items-center border-b border-border bg-background/80 backdrop-blur"
+>
+  <div class="mx-auto flex w-4/5 max-w-5xl items-center justify-between">
+    <h1 class="font-heading text-xl font-bold">
+      <a href="/#hero">Kaung Set</a>
+    </h1>
+    <nav class="flex items-center gap-x-8">
+      <ul class="flex gap-4">
+        <li>
+          <a href="/#projects" class="text-sm hover:underline">Projects</a>
+        </li>
+        <li><a href="/#contact" class="text-sm hover:underline">Contact</a></li>
+      </ul>
+      <Button variant="outline" size="icon">
+        <Moon size={18} />
+      </Button>
+    </nav>
+  </div>
+</header>
