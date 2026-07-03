@@ -36,8 +36,9 @@ import Footer from "@/components/Footer.astro"
     <title>Astro App</title>
   </head>
   <body class="scroll-smooth bg-background font-sans text-foreground antialiased">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <main class="w-full">
+    <main id="main-content" class="w-full" tabindex="-1">
       <slot />
     </main>
     <Footer />

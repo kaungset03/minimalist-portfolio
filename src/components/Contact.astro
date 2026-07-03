@@ -12,11 +12,14 @@ import { ExternalLink } from "lucide-react"
     <a
       href="mailto:example@email.com"
       class="group flex items-center justify-between gap-2 rounded-md border border-dotted border-border px-4 py-2 text-muted-foreground hover:border-dashed hover:text-primary"
+      aria-label="Send an email to Kaung Set"
     >
       Email
       <ExternalLink
         size={12}
         className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        aria-hidden="true"
+        focusable="false"
       />
     </a>
     <a
@@ -24,11 +27,14 @@ import { ExternalLink } from "lucide-react"
       target="_blank"
       rel="noopener noreferrer"
       class="group flex items-center justify-between gap-2 rounded-md border border-dashed border-border px-4 py-2"
+      aria-label="Open LinkedIn profile in a new tab"
     >
       LinkedIn
       <ExternalLink
         size={12}
         className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        aria-hidden="true"
+        focusable="false"
       />
     </a>
     <a
@@ -36,11 +42,14 @@ import { ExternalLink } from "lucide-react"
       target="_blank"
       rel="noopener noreferrer"
       class="group flex items-center justify-between gap-2 rounded-md border border-dashed border-border px-4 py-2"
+      aria-label="Open GitHub profile in a new tab"
     >
       GitHub
       <ExternalLink
         size={12}
         className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        aria-hidden="true"
+        focusable="false"
       />
     </a>
     <a
@@ -48,11 +57,14 @@ import { ExternalLink } from "lucide-react"
       target="_blank"
       rel="noopener noreferrer"
       class="group flex items-center justify-between gap-2 rounded-md border border-dashed border-border px-4 py-2"
+      aria-label="Open Facebook profile in a new tab"
     >
       Facebook
       <ExternalLink
         size={12}
         className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        aria-hidden="true"
+        focusable="false"
       />
     </a>
   </div>

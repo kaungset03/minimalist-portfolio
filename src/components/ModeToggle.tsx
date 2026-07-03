@@ -19,27 +19,36 @@ const ModeToggle = () => {
   }, [theme])
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2" role="group" aria-label="Theme selection">
       <Button
         variant={theme === "system" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("system")}
+        aria-label="Use system theme"
+        aria-pressed={theme === "system"}
+        title="Use system theme"
       >
-        <Computer />
+        <Computer aria-hidden="true" focusable="false" />
       </Button>
       <Button
         variant={theme === "theme-light" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("theme-light")}
+        aria-label="Use light theme"
+        aria-pressed={theme === "theme-light"}
+        title="Use light theme"
       >
-        <Sun />
+        <Sun aria-hidden="true" focusable="false" />
       </Button>
       <Button
         variant={theme === "dark" ? "default" : "outline"}
         size="icon"
         onClick={() => setTheme("dark")}
+        aria-label="Use dark theme"
+        aria-pressed={theme === "dark"}
+        title="Use dark theme"
       >
-        <Moon />
+        <Moon aria-hidden="true" focusable="false" />
       </Button>
     </div>
   )
