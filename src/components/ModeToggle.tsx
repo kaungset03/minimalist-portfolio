@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Button } from "./ui/button"
 import { Computer, Moon, Sun } from "lucide-react"
 
-type Theme = "dark" | "system" | "theme-light"
+type Theme = "dark" | "light" | "system"
 
 const ModeToggle = () => {
   const [theme, setTheme] = useState<Theme>("system")
@@ -13,28 +13,32 @@ const ModeToggle = () => {
     setMounted(true)
 
     const storedTheme = localStorage.getItem("theme") as Theme | null
+
     if (
       storedTheme === "dark" ||
-      storedTheme === "theme-light" ||
+      storedTheme === "light" ||
       storedTheme === "system"
     ) {
       setTheme(storedTheme)
     } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       setTheme("dark")
     } else {
-      setTheme("theme-light")
+      setTheme("light")
     }
   }, [])
 
   useEffect(() => {
+    if (!mounted) return
+
     const isDark =
       theme === "dark" ||
       (theme === "system" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches)
 
     document.documentElement.classList.toggle("dark", isDark)
+
     localStorage.setItem("theme", theme)
-  }, [theme])
+  }, [theme, mounted])
 
   return (
     <div
@@ -53,11 +57,11 @@ const ModeToggle = () => {
         <Computer aria-hidden="true" focusable="false" />
       </Button>
       <Button
-        variant={mounted && theme === "theme-light" ? "default" : "outline"}
+        variant={mounted && theme === "light" ? "default" : "outline"}
         size="icon"
-        onClick={() => setTheme("theme-light")}
+        onClick={() => setTheme("light")}
         aria-label="Use light theme"
-        aria-pressed={theme === "theme-light"}
+        aria-pressed={theme === "light"}
         title="Use light theme"
       >
         <Sun aria-hidden="true" focusable="false" />

@@ -1,0 +1,61 @@
+---
+import ExperienceCard from "./ExperienceCard.astro"
+
+const experiences = [
+  {
+    title: "Junior Software Developer",
+    company: "AWS+ IT Solutions",
+    period: "Dec 2024 - July 2025",
+    description:
+      "Developed and maintained full-stack web applications for smart TV platforms (tizen OS and LG webOS), working on frontend interfaces, backend APIs, database design, and deployment workflows. Collaborated on feature development, debugging, and improving application reliability.",
+    technologies: ["React", "TypeScript", "Laravel", "PostgreSQL", "Docker"],
+  },
+]
+
+const freelanceProjects = [
+  {
+    title: "ShineWithMaths - Student Management System",
+    company: "Freelance Project",
+    period: "Apr 2026 - Jun 2026",
+    description:
+      "Built a student management system for ShineWithMaths Academy to manage students, courses, enrollment, and academic records. Implemented a full-stack application with a modern frontend, backend framework, and containerized deployment.",
+    technologies: [
+      "React",
+      "Laravel",
+      "Inertia.js",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+    ],
+  },
+  {
+    title: "Beauty Pro - E-commerce Platform",
+    company: "Freelance Project",
+    period: "Currently Building",
+    description:
+      "Developing a full-stack e-commerce platform for a beauty business, including product management, categories, tags, authentication, orders, and administration features.",
+    technologies: [
+      "React",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Docker",
+    ],
+  },
+]
+---
+
+<section class="mx-auto w-4/5 max-w-5xl space-y-8 py-16" id="experience">
+  <h2 class="mt-8 text-xl font-bold">Experience</h2>
+
+  <div class="grid grid-cols-1 gap-4">
+    {experiences.map((experience) => <ExperienceCard {...experience} />)}
+  </div>
+
+  <h2 class="mt-12 text-xl font-bold">Freelance Projects</h2>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {freelanceProjects.map((project) => <ExperienceCard {...project} />)}
+  </div>
+</section>
